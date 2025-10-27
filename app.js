@@ -1,35 +1,67 @@
-let typed = new Typed(".typewriter-text",{ //using the Typed.js library to create a typewriter effect for text 
-    strings:["", // "" it indicates the typing effect begin with an empty text
-        "Web Developer"
-    ],
-    typeSpeed:100, // how fast char is typed i.e. 100 milisec
-    backSpeed:70,
-    loop:true // to run infinetly
-})
+// Typewriter Effect Configuration
+const typed = new Typed(".typewriter-text", {
+  strings: ["Full Stack Developer"],
+  typeSpeed: 80, // Typing speed in ms (reduced for better UX)
+  backSpeed: 50, // Backspacing speed (faster than typing)
+  startDelay: 500, // Delay before typing starts
+  backDelay: 1500, // Delay before backspacing
+  loop: true, // Infinite animation
+  showCursor: true, // Show blinking cursor
+  cursorChar: "|", // Custom cursor character
+  smartBackspace: true, // Only backspace what was typed
+});
 
-let menuIcon = document.querySelector("#menu-icon");
-let navbar = document.querySelector(".navbar");
+// Mobile Menu Toggle
+const menuIcon = document.querySelector("#menu-icon");
+const navbar = document.querySelector(".navbar");
+const navLinks = document.querySelectorAll(".navbar a");
 
-let sections = document.querySelectorAll(".section");
-let navLinks = document.querySelectorAll(".header nav a");
+menuIcon.addEventListener("click", () => {
+  menuIcon.classList.toggle("bx-x"); // Toggles close icon
+  navbar.classList.toggle("active"); // Toggles menu visibility
 
-window.onscroll = ()=>{
-    sections.forEach(sec =>{
-        let top = window.scrollY; // gives us the vertical scroll position.
-        let offset = sec.offsetTop -150; // gives the distance in pixels from the top of the document to the top of the current section sec.
-        let height = sec.offsetHeight;   // gives the height of the current section in pixels.
-        let id = sec.getAttribute('id');
-
-        if(top >= offset && top < offset + height){
-            navLinks.forEach(links =>{
-                links.classList.remove('active');
-                document.querySelector('header nav a[href*=' + id + ']').classList.add('active');
-            });
-        }
+  // Close menu when clicking any link (mobile)
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      menuIcon.classList.remove("bx-x");
+      navbar.classList.remove("active");
     });
-};
+  });
+});
 
-menuIcon.onclick = () =>{
-    menuIcon.classList.toggle('bx-x');
-    navbar.classList.toggle('active');
-}
+// Active Section Highlighting
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+  const scrollPosition = window.scrollY + 200; // Adding buffer
+
+  sections.forEach((section) => {
+    const sectionTop = section.offsetTop;
+    const sectionHeight = section.offsetHeight;
+    const sectionId = section.getAttribute("id");
+
+    if (
+      scrollPosition >= sectionTop &&
+      scrollPosition < sectionTop + sectionHeight
+    ) {
+      // Remove active class from all links
+      navLinks.forEach((link) => link.classList.remove("active"));
+
+      // Add active class to current section's link
+      document
+        .querySelector(`.navbar a[href*=${sectionId}]`)
+        .classList.add("active");
+
+      // Update URL hash (optional)
+      history.replaceState(null, null, `#${sectionId}`);
+    }
+  });
+});
+
+// Close mobile menu when scrolling
+window.addEventListener("scroll", () => {
+  if (navbar.classList.contains("active")) {
+    menuIcon.classList.remove("bx-x");
+    navbar.classList.remove("active");
+  }
+});

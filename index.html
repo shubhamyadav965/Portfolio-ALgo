@@ -8,10 +8,11 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <a class="skip-link" href="#home">Skip to content</a>
     <!-- Header -->
     <header class="header">
         <a href="#home" class="logo">Shubham <span>Yadav</span></a>
-        <i class='bx bx-menu' id="menu-icon"></i>
+    <i class='bx bx-menu' id="menu-icon"></i>
         <nav class="navbar">
             <a href="#home" class="active">Home</a>
             <a href="#about">About</a>
@@ -43,7 +44,7 @@
             <a href="resume.pdf" class="btn" download>Download Resume</a>
         </div>
         <div class="home-img">
-            <img src="profile.jpg" alt="Shubham Yadav">
+            <img src="profile.jpg" alt="Shubham Yadav" loading="lazy">
         </div>
     </section>
 
@@ -51,7 +52,7 @@
     <section class="about" id="about">
         <div class="about-circle"></div>
         <div class="about-img">
-            <img src="profile.jpg" alt="About Shubham">
+            <img src="profile.jpg" alt="About Shubham" loading="lazy">
         </div>
         <div class="about-content">
             <h2 class="heading">About <span>Me</span></h2>
@@ -59,7 +60,7 @@
             <p>
                 I specialize in building end-to-end web applications using the MERN stack (MongoDB, Express.js, React, Node.js). With expertise in both frontend and backend development, I create seamless, high-performance digital experiences.
                 <br><br>
-                My development approach focuses on clean architecture, efficient APIs, and responsive interfaces. Currently expanding my skills in cloud technologies and microservices architecture.
+                My development approach focuses on clean architecture, efficient APIs, and responsive interfaces. Currently expanding my skills in DevOps.
             </p>
         </div>
     </section>
@@ -129,15 +130,15 @@
         <div class="project-container">
             <div class="projects-box">
                 <i class='bx bx-car'></i>
-                <h3>SaarthiPark</h3>
+                <h3>CarGoRent</h3>
                 <p>
-                    A full-stack smart parking solution with real-time slot tracking, geolocation, and payment integration.
+                    A full-stack car rental platform with user & owner dashboards, booking management, image uploads, and JWT authentication.
                     <br><br>
-                    <strong>Tech:</strong> React, Node.js, Express, MongoDB, Mapbox, Socket.io
+                    <strong>Tech:</strong> React, Tailwind CSS, Node.js, Express, MongoDB, ImageKit, JWT
                 </p>
                 <div class="project-links">
-                    <a href="https://github.com/shubhamyadav965/SaarthiPark" class="btn" target="_blank">GitHub</a>
-                </div>
+                    <a href="https://github.com/shubhamyadav965/CarGoRent" class="btn" target="_blank">GitHub</a>
+</div>
             </div>
             
             <div class="project-container">
@@ -194,6 +195,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js" 
     integrity="sha512-+2pW8xXU/rNr7VS+H62aqapfRpqFwnSQh9ap6THjsm41AxgA0MhFRtfrABS+Lx2KHJn82UOrnBKhjZOXpom2LQ==" 
     crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="app.js"></script>
+    <script src="app.js" defer></script>
 </body>
 </html>
