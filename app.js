@@ -12,20 +12,27 @@ const typed = new Typed(".typewriter-text", {
 });
 
 // Mobile Menu Toggle
-const menuIcon = document.querySelector("#menu-icon");
+const menuIcon = document.querySelector("#menu-icon, .menu-toggle");
 const navbar = document.querySelector(".navbar");
 const navLinks = document.querySelectorAll(".navbar a");
 
-menuIcon.addEventListener("click", () => {
-  menuIcon.classList.toggle("bx-x"); // Toggles close icon
-  navbar.classList.toggle("active"); // Toggles menu visibility
+if (menuIcon) {
+  menuIcon.addEventListener("click", () => {
+    const isExpanded = menuIcon.getAttribute("aria-expanded") === "true";
+    menuIcon.setAttribute("aria-expanded", !isExpanded);
+    menuIcon.classList.toggle("bx-x"); // Toggles close icon
+    navbar.classList.toggle("active"); // Toggles menu visibility
+  });
+}
 
-  // Close menu when clicking any link (mobile)
-  navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
+// Close menu when clicking any link (mobile)
+navLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    if (menuIcon) {
+      menuIcon.setAttribute("aria-expanded", "false");
       menuIcon.classList.remove("bx-x");
-      navbar.classList.remove("active");
-    });
+    }
+    navbar.classList.remove("active");
   });
 });
 
@@ -61,7 +68,10 @@ window.addEventListener("scroll", () => {
 // Close mobile menu when scrolling
 window.addEventListener("scroll", () => {
   if (navbar.classList.contains("active")) {
-    menuIcon.classList.remove("bx-x");
+    if (menuIcon) {
+      menuIcon.setAttribute("aria-expanded", "false");
+      menuIcon.classList.remove("bx-x");
+    }
     navbar.classList.remove("active");
   }
 });

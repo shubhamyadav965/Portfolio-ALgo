@@ -127,6 +127,25 @@ span {
   display: none;
 }
 
+/* Menu toggle button (replaces icon-only for accessibility) */
+.menu-toggle {
+  background: transparent;
+  border: none;
+  font-size: 3.6rem;
+  color: var(--primary-color);
+  cursor: pointer;
+  display: none;
+  padding: 0.5rem;
+  transition: var(--transition);
+}
+.menu-toggle:hover {
+  transform: scale(1.1);
+}
+.menu-toggle:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
 /* Section Styles */
 section {
   min-height: 100vh;
@@ -805,7 +824,8 @@ section {
 }
 
 @media (max-width: 768px) {
-  #menu-icon {
+  #menu-icon,
+  .menu-toggle {
     display: block;
   }
 
